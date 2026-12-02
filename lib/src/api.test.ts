@@ -28,6 +28,8 @@ import {
   retrieveFundPayload,
   retrieveSellPayload,
   retrieveSwapPayload,
+  setBackendUrl,
+  setStagingSellApiKey,
 } from "./api";
 import { ProductType } from "./sdk.types";
 import {
@@ -36,6 +38,31 @@ import {
   SellRequestPayload,
   SellResponsePayload,
 } from "./api.types";
+
+describe("Gravitee Sell authentication", () => {
+  it("adds Ledger-Api-Key only to Sell clients", () => {
+    const apiKey = "staging-public-consumer-id";
+
+    setStagingSellApiKey(apiKey);
+    mockInterceptorUse.mockClear();
+    setBackendUrl("https://global.api.stg.ledger-test.com");
+
+    const [swapInterceptor, sellInterceptor, fundInterceptor] =
+      mockInterceptorUse.mock.calls.map(([interceptor]) => interceptor);
+
+    expect(swapInterceptor({ headers: {} }).headers).not.toHaveProperty(
+      "Ledger-Api-Key",
+    );
+    expect(sellInterceptor({ headers: {} }).headers).toMatchObject({
+      "Ledger-Api-Key": apiKey,
+    });
+    expect(fundInterceptor({ headers: {} }).headers).not.toHaveProperty(
+      "Ledger-Api-Key",
+    );
+
+    setStagingSellApiKey();
+  });
+});
 
 describe("Swap", () => {
   describe("retrieveSwapPayload", () => {

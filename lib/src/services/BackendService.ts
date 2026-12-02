@@ -7,16 +7,25 @@ export class BackendService {
   private buyApiClient: AxiosInstance;
 
   constructor({ environment = "production" }: { environment?: Environment }) {
+    const { BUY_API_URL, STAGING_BUY_SELL_GRAVITEE_API_KEY } =
+      environmentConfig[environment];
     this.buyApiClient = BackendService.createClient(
-      environmentConfig[environment].BUY_API_URL,
+      BUY_API_URL,
+      STAGING_BUY_SELL_GRAVITEE_API_KEY,
     );
   }
 
-  private static createClient(baseUrl: string): AxiosInstance {
+  private static createClient(
+    baseUrl: string,
+    stagingBuySellGraviteeApiKey?: string,
+  ): AxiosInstance {
     const client = axios.create({ baseURL: baseUrl });
     client.interceptors.request.use((config) => {
       config.headers = config.headers || {};
       config.headers["x-exchange-sdk-version"] = VERSION;
+      if (stagingBuySellGraviteeApiKey) {
+        config.headers["Ledger-Api-Key"] = stagingBuySellGraviteeApiKey;
+      }
       return config;
     });
     return client;
