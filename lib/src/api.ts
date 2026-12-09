@@ -30,18 +30,12 @@ const SWAP_BACKEND_URL = "https://swap.ledger.com/";
 const SELL_BACKEND_URL = "https://exchange-tx-manager.ledger.com/";
 const FUND_BACKEND_URL = "https://exchange-tx-manager.ledger.com/";
 
-const createClientWithVersionInterceptor = (
-  baseURL: string,
-  ledgerApiKey?: string,
-): AxiosInstance => {
+const createClientWithVersionInterceptor = (baseURL: string): AxiosInstance => {
   const client = axios.create({ baseURL });
 
   client.interceptors.request.use((config) => {
     config.headers = config.headers || {};
     config.headers["x-exchange-sdk-version"] = VERSION;
-    if (ledgerApiKey) {
-      config.headers["Ledger-Api-Key"] = ledgerApiKey;
-    }
     return config;
   });
 
@@ -49,22 +43,8 @@ const createClientWithVersionInterceptor = (
 };
 
 let swapAxiosClient = createClientWithVersionInterceptor(SWAP_BACKEND_URL);
-let sellBackendUrl = SELL_BACKEND_URL;
-let stagingSellApiKey: string | undefined;
-let sellAxiosClient = createClientWithVersionInterceptor(sellBackendUrl);
+let sellAxiosClient = createClientWithVersionInterceptor(SELL_BACKEND_URL);
 let fundAxiosClient = createClientWithVersionInterceptor(FUND_BACKEND_URL);
-
-/**
- * Configures the public Gravitee identifier for Sell requests in staging.
- * This deliberately does not affect Swap or Fund requests.
- */
-export function setStagingSellApiKey(ledgerApiKey?: string) {
-  stagingSellApiKey = ledgerApiKey;
-  sellAxiosClient = createClientWithVersionInterceptor(
-    sellBackendUrl,
-    stagingSellApiKey,
-  );
-}
 
 /**
  * Available product endpoints based on exchange type
@@ -87,8 +67,7 @@ export const supportedProductsByExchangeType: SupportedProductsByExchangeType =
  */
 export function setBackendUrl(url: string) {
   swapAxiosClient = createClientWithVersionInterceptor(url);
-  sellBackendUrl = url;
-  sellAxiosClient = createClientWithVersionInterceptor(url, stagingSellApiKey);
+  sellAxiosClient = createClientWithVersionInterceptor(url);
   fundAxiosClient = createClientWithVersionInterceptor(url);
 }
 

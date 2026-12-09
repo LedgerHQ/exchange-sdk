@@ -6,12 +6,16 @@ import { VERSION } from "../version";
 export class BackendService {
   private buyApiClient: AxiosInstance;
 
-  constructor({ environment = "production" }: { environment?: Environment }) {
-    const { BUY_API_URL, BUY_SELL_GRAVITEE_API_KEY } =
-      environmentConfig[environment];
+  constructor({
+    environment = "production",
+    buySellGraviteeApiKey,
+  }: {
+    environment?: Environment;
+    buySellGraviteeApiKey?: string;
+  }) {
     this.buyApiClient = BackendService.createClient(
-      BUY_API_URL,
-      BUY_SELL_GRAVITEE_API_KEY,
+      environmentConfig[environment].BUY_API_URL,
+      environment === "staging" ? buySellGraviteeApiKey : undefined,
     );
   }
 

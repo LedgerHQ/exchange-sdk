@@ -19,7 +19,6 @@ import {
   retrieveSellPayload,
   retrieveSwapPayload,
   setBackendUrl,
-  setStagingSellApiKey,
   retrieveFundPayload,
   cancelFund,
   confirmFund,
@@ -48,7 +47,6 @@ import {
 import { WalletApiDecorator } from "./wallet-api.types";
 import { ExchangeModule } from "@ledgerhq/wallet-api-exchange-module";
 import { BackendService } from "./services/BackendService";
-import { environmentConfig } from "./config/environment";
 import { TrackingService } from "./services/TrackingService";
 
 export type GetSwapPayload = typeof retrieveSwapPayload;
@@ -95,9 +93,16 @@ export class ExchangeSDK {
       customUrl?: string;
       environment?: "staging" | "preproduction" | "production";
       providerSessionId?: string;
+      buySellGraviteeApiKey?: string;
     },
   ) {
-    const { transport, walletAPI, customUrl, environment } = options || {};
+    const {
+      transport,
+      walletAPI,
+      customUrl,
+      environment,
+      buySellGraviteeApiKey,
+    } = options || {};
 
     this.providerId = providerId;
 
@@ -122,12 +127,7 @@ export class ExchangeSDK {
       setBackendUrl(customUrl);
     }
 
-    setStagingSellApiKey(
-      environment === "staging"
-        ? environmentConfig.staging.BUY_SELL_GRAVITEE_API_KEY
-        : undefined,
-    );
-    this.backend = new BackendService({ environment });
+    this.backend = new BackendService({ environment, buySellGraviteeApiKey });
 
     this.tracking = new TrackingService({
       walletAPI: this.walletAPI,
