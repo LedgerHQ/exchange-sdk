@@ -124,7 +124,7 @@ export class ExchangeSDK {
 
     setStagingSellApiKey(
       environment === "staging"
-        ? environmentConfig.staging.STAGING_BUY_SELL_GRAVITEE_API_KEY
+        ? environmentConfig.staging.BUY_SELL_GRAVITEE_API_KEY
         : undefined,
     );
     this.backend = new BackendService({ environment });

@@ -36,8 +36,8 @@ describe("BackendService", () => {
     it("adds the Ledger API key to staging Buy requests when configured", () => {
       const apiKey = "staging-public-consumer-id";
       const previousApiKey =
-        environmentConfig.staging.STAGING_BUY_SELL_GRAVITEE_API_KEY;
-      environmentConfig.staging.STAGING_BUY_SELL_GRAVITEE_API_KEY = apiKey;
+        environmentConfig.staging.BUY_SELL_GRAVITEE_API_KEY;
+      environmentConfig.staging.BUY_SELL_GRAVITEE_API_KEY = apiKey;
 
       new BackendService({ environment: "staging" });
       const interceptor = mockInterceptorUse.mock.calls[0][0];
@@ -45,7 +45,7 @@ describe("BackendService", () => {
       expect(interceptor({ headers: {} }).headers).toMatchObject({
         "Ledger-Api-Key": apiKey,
       });
-      environmentConfig.staging.STAGING_BUY_SELL_GRAVITEE_API_KEY = previousApiKey;
+      environmentConfig.staging.BUY_SELL_GRAVITEE_API_KEY = previousApiKey;
     });
 
     it("does not add the Ledger API key to non-staging Buy requests", () => {
