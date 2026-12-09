@@ -84,6 +84,7 @@ export class ExchangeSDK {
    * @param {WalletAPIClient} [options.walletAPI] - Custom WalletAPIClient instance
    * @param {string} [options.customUrl] - Custom backend URL
    * @param {string} [options.providerSessionId] - Provider session ID to be used for tracking
+   * @param {string} [options.buySellGraviteeApiKey] - Gravitee key for staging Buy/Sell API requests
    */
   constructor(
     providerId: string,
