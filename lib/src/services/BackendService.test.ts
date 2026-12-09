@@ -28,8 +28,32 @@ describe("BackendService", () => {
       new BackendService({ environment: "staging" });
 
       expect(axios.create).toHaveBeenCalledWith({
-        baseURL: "https://buy.api.aws.stg.ldg-tech.com",
+        baseURL: "https://global.api.stg.ledger-test.com/buy",
       });
+    });
+
+    it("adds the Gravitee API key to staging Buy/Sell API requests", () => {
+      new BackendService({
+        environment: "staging",
+        buySellGraviteeApiKey: "staging-public-consumer-id",
+      });
+      const interceptor = mockInterceptorUse.mock.calls[0][0];
+
+      expect(interceptor({ headers: {} }).headers).toMatchObject({
+        "Ledger-Api-Key": "staging-public-consumer-id",
+      });
+    });
+
+    it("does not add the Gravitee API key outside staging", () => {
+      new BackendService({
+        environment: "production",
+        buySellGraviteeApiKey: "staging-public-consumer-id",
+      });
+      const interceptor = mockInterceptorUse.mock.calls[0][0];
+
+      expect(interceptor({ headers: {} }).headers).not.toHaveProperty(
+        "Ledger-Api-Key",
+      );
     });
   });
 

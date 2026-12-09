@@ -159,6 +159,17 @@ const exchangeSDK = new ExchangeSDK(providerId, {
 });
 ```
 
+### Using the Staging Gravitee Gateway
+
+In staging, the Buy/Sell API runs behind the Gravitee gateway. Pass the public Gravitee consumer key with `buySellGraviteeApiKey`. The SDK sends it as the `Ledger-Api-Key` header on Buy/Sell API requests, in staging only.
+
+```js copy
+const exchangeSDK = new ExchangeSDK(providerId, {
+  environment: "staging",
+  buySellGraviteeApiKey: process.env.NEXT_PUBLIC_BUY_SELL_GRAVITEE_API_KEY,
+});
+```
+
 ## 🧪 Examples & Testing
 
 The `examples` folder in this repository contains sample dApps that demonstrate various SDK features.
