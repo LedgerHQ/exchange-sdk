@@ -84,6 +84,7 @@ export class ExchangeSDK {
    * @param {WalletAPIClient} [options.walletAPI] - Custom WalletAPIClient instance
    * @param {string} [options.customUrl] - Custom backend URL
    * @param {string} [options.providerSessionId] - Provider session ID to be used for tracking
+   * @param {string} [options.buySellGraviteeApiKey] - Gravitee key for staging Buy/Sell API requests
    */
   constructor(
     providerId: string,
@@ -93,9 +94,16 @@ export class ExchangeSDK {
       customUrl?: string;
       environment?: "staging" | "preproduction" | "production";
       providerSessionId?: string;
+      buySellGraviteeApiKey?: string;
     },
   ) {
-    const { transport, walletAPI, customUrl, environment } = options || {};
+    const {
+      transport,
+      walletAPI,
+      customUrl,
+      environment,
+      buySellGraviteeApiKey,
+    } = options || {};
 
     this.providerId = providerId;
 
@@ -120,7 +128,7 @@ export class ExchangeSDK {
       setBackendUrl(customUrl);
     }
 
-    this.backend = new BackendService({ environment });
+    this.backend = new BackendService({ environment, buySellGraviteeApiKey });
 
     this.tracking = new TrackingService({
       walletAPI: this.walletAPI,

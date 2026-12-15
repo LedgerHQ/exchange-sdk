@@ -7,7 +7,7 @@ export interface EnvironmentConfig {
 
 export const environmentConfig: Record<Environment, EnvironmentConfig> = {
   staging: {
-    BUY_API_URL: "https://buy.api.aws.stg.ldg-tech.com",
+    BUY_API_URL: "https://global.api.stg.ledger-test.com/buy",
     SEGMENT_WRITE_KEY: "1IEy9yPIYksh4yrYeKvYciLgXS9HJDbA",
   },
   preproduction: {
