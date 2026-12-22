@@ -30,7 +30,7 @@ stateDiagram
 
 ## Error objects
 
-The ExchangeSDK can throw differents kind of errors:
+The ExchangeSDK can throw different kinds of errors:
 
 - ExchangeError: generic exchange error
 - NotEnoughFunds: if the user has not enough funds to start the swap transaction
